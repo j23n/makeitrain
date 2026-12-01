@@ -6,6 +6,6 @@ xcuserdata/
 *.xcuserstate
 
 # The Xcode project is generated from project.yml (make project).
-TimeTracker.xcodeproj/
+Hourfile.xcodeproj/
 # Your signing team (make signing TEAM=…), on this Mac only
 Signing.xcconfig

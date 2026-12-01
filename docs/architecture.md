@@ -1,6 +1,6 @@
 # Architecture
 
-Time Tracker is a menu bar app for the Mac, with an iPhone and iPad app that shares its data. Everything lives in readable JSON files in iCloud Drive or a local folder. The apps never use the network themselves: they're sandboxed without the outgoing-network entitlement, and the system syncs iCloud Drive. (Debug builds are the exception: they can send in-app feedback, and the Mac's get the entitlement for it. See the README's Feedback.)
+Hourfile is a menu bar app for the Mac, with an iPhone and iPad app that shares its data. Everything lives in readable JSON files in iCloud Drive or a local folder. The apps never use the network themselves: they're sandboxed without the outgoing-network entitlement, and the system syncs iCloud Drive. (Debug builds are the exception: they can send in-app feedback, and the Mac's get the entitlement for it. See the README's Feedback.)
 
 ## Layout
 
@@ -11,7 +11,7 @@ Time Tracker is a menu bar app for the Mac, with an iPhone and iPad app that sha
 | `Widgets/` | The iOS widget extension: the running timer's Live Activity, and the controls for Control Center, the Lock Screen and the Action button. |
 | `Packages/TrackerKit` | The app layer on Apple platforms. `TrackerKit` has the shared app model, storage, iCloud sync, the design's colors and parts, the screen logic every screen uses, and the views the Mac's and iOS's screens share. `AdaptiveUI` has the screens every window shows, on the Mac and on iOS: the wide layout's (`Shell`, `Week`, `Month`, `Projects`), the narrow layout's (`Compact`, the tabs of an iPhone and of a narrow window), and `AdaptiveRoot`, which picks one by the window's width. `MacUI` has the rest of the Mac app: the menu bar, the shortcut's panel, the main window around the screens, and Settings. `MobileUI` has the iOS app around the screens: its scene, Settings, the Live Activity and what the App Intents do. `TimerActivity` has the Live Activity's attributes, which the app and the extension share. Every screen has previews with the sample data in `PreviewData`. |
 | `Packages/TrackerCore` | The data model, file format, merging, reading the command line and carrying it out, what needs correcting and its fixes, the timer and overlap rules, reports and typed reports, CSV export and import, turning calendar events into entries, and backups. Plain Swift that also builds and tests on Linux. |
-| `project.yml` | The Xcode project's XcodeGen spec (`make project` generates `TimeTracker.xcodeproj`, which isn't in git): one multiplatform app target and scheme, `TimeTracker`, for the Mac, iPhone and iPad, and the iOS widget extension it embeds, `TimeTrackerWidgets`. Settings that differ, such as the entitlements and the Info.plist keys of each platform, are set per SDK. |
+| `project.yml` | The Xcode project's XcodeGen spec (`make project` generates `Hourfile.xcodeproj`, which isn't in git): one multiplatform app target and scheme, `Hourfile`, for the Mac, iPhone and iPad, and the iOS widget extension it embeds, `HourfileWidgets`. Settings that differ, such as the entitlements and the Info.plist keys of each platform, are set per SDK. |
 | `Config/` | The two Info.plists, outside the synchronized folders so neither is copied in as a resource. |
 | `Makefile` | The commands every j23n app has (j23n/apple-ci's build contract): `make project`, `test`, `build`, `ci-linux`, `ci-macos`. |
 | `docs/` | These documents. |
@@ -63,6 +63,7 @@ The Mac app has the App Sandbox, iCloud Documents for its own container, read-wr
 ## Choices
 
 - Logic lives in the packages, where `swift test` runs it. The app target stays thin.
+- The app is called Hourfile, but its identifiers keep the name it first shipped under: the bundle identifiers `com.j23n.TimeTracker` and `com.j23n.TimeTracker.Widgets`, the iCloud container `iCloud.com.j23n.TimeTracker` and the controls' kinds. App Store Connect knows the app by its bundle identifier, the user's data lives in the container, and a control added to Control Center is found by its kind, so changing any of them would make a new app, leave the data behind or drop the controls. Only the names people see, and the project's own names, are Hourfile.
 - TrackerCore has no Apple-only dependencies, so its tests also run on Linux.
 - There's no SwiftData or Core Data, because they store a database rather than readable files.
 - The Mac app uses SwiftUI scenes: `MenuBarExtra` for the popover, a `Window` for the main window, and `Settings`. The Dock icon shows only while the main window or Settings is open. The shortcut is a Carbon hot key, which needs no accessibility permission.

@@ -51,6 +51,7 @@ public struct AppEnvironment {
             localFolder: support.appendingPathComponent("Data", isDirectory: true),
             backupsFolder: support.appendingPathComponent("Backups", isDirectory: true),
             defaults: .standard,
+            // The container keeps the app's first name: the user's data is in it.
             cloud: ICloudProvider(containerIdentifier: "iCloud.com.j23n.TimeTracker"),
             calendars: EventKitCalendars(),
             notifications: SystemNotifications()

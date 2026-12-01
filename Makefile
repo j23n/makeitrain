@@ -1,12 +1,12 @@
-# Time Tracker: every command a contributor, an agent and CI run. The targets follow the build
+# Hourfile: every command a contributor, an agent and CI run. The targets follow the build
 # contract the j23n apps share (j23n/apple-ci); .apple-ci/apple.mk is a copy of its rules
 # (`make update-apple-ci` refreshes it).
 
 SHELL := /bin/bash
 
 PROJECT_SPEC := project.yml
-XCODEPROJ := TimeTracker.xcodeproj
-SCHEME := TimeTracker
+XCODEPROJ := Hourfile.xcodeproj
+SCHEME := Hourfile
 PLATFORMS := ios mac
 SWIFT_PACKAGES := Packages/TrackerCore Packages/TrackerKit
 # The app target has no tests of its own: the packages hold them.

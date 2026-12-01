@@ -191,7 +191,7 @@ struct MobileShortcutsHelp: View {
                 Text("Run them with Siri, the Shortcuts app, the Action button or Back Tap.")
             }
             Section {
-                Text("Add the Command Line or Stop the Timer control in Control Center or on the Lock Screen. For the Action button, choose a Time Tracker shortcut in Settings › Action Button.")
+                Text("Add the Command Line or Stop the Timer control in Control Center or on the Lock Screen. For the Action button, choose an Hourfile shortcut in Settings › Action Button.")
                     .foregroundStyle(Theme.text2)
             } header: {
                 Text("Controls")

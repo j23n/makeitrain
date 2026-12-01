@@ -285,13 +285,16 @@ struct TrailingIconLabelStyle: LabelStyle {
     }
 }
 
+// The controls' kinds keep the app's first name: Control Center finds a control the user
+// added by its kind (docs/architecture.md, "Choices").
+
 /// Opens the command line, to start, switch or log time.
 @available(iOS 18.0, *)
 struct CommandLineControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.j23n.TimeTracker.commandLine") {
             ControlWidgetButton(action: OpenCommandLineIntent()) {
-                Label("Time Tracker", systemImage: "chevron.right.square")
+                Label("Hourfile", systemImage: "chevron.right.square")
             }
         }
         .displayName("Command Line")

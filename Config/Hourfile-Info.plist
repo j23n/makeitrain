@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Time Tracker reads the calendars you link to projects, to import their events as entries.</string>
+	<string>Hourfile reads the calendars you link to projects, to import their events as entries.</string>
 	<key>NSUbiquitousContainers</key>
 	<dict>
 		<key>iCloud.com.j23n.TimeTracker</key>
@@ -11,7 +11,7 @@
 			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
 			<true/>
 			<key>NSUbiquitousContainerName</key>
-			<string>Time Tracker</string>
+			<string>Hourfile</string>
 			<key>NSUbiquitousContainerSupportedFolderLevels</key>
 			<string>Any</string>
 		</dict>

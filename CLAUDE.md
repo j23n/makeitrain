@@ -1,7 +1,7 @@
 @.apple-ci/claude/j23n.md
 @.apple-ci/claude/apps.md
 
-# Time Tracker (makeitrain)
+# Hourfile (makeitrain)
 
 A menu bar time tracker for the Mac, with an iPhone and iPad app, that keeps everything in readable JSON files in iCloud Drive or a local folder (README.md). Start with the docs:
 
@@ -25,7 +25,7 @@ CI also builds and tests the packages with Xcode 16 on macOS 15, so the macOS 15
 - **Screens and intents talk only to `AppModel`,** and only `FileStore` touches the disk (docs/architecture.md, "How the pieces fit").
 - **Swift:** TrackerKit's targets use the Swift 5 language mode (`Package.swift`). Don't change a target's language mode as a side effect of another change.
 - **No third-party dependencies.** FeedbackKit is the one package, in `MacUI` and `MobileUI`.
-- **No network.** The apps are sandboxed without the outgoing-network entitlement. The one exception is the Mac's Debug builds, for in-app feedback (`App/TimeTracker-macOS-Debug.entitlements`). GitHub links open in the browser.
+- **No network.** The apps are sandboxed without the outgoing-network entitlement. The one exception is the Mac's Debug builds, for in-app feedback (`App/Hourfile-macOS-Debug.entitlements`). GitHub links open in the browser.
 - **Previews:** every screen has SwiftUI previews with the sample data in `PreviewData`. Give a new screen previews too.
 - **Feedback screenshots:** FeedbackKit's `.allContent` redaction hides every text and image. Every window's root view applies `.feedbackRedaction(Feedback.center)` (`AppScenes`, `MobileScenes`), and a new window needs it too.
 

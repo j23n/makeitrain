@@ -3,7 +3,7 @@ import AppIntents
 
 /// The intents as App Shortcuts, so Siri and Spotlight offer them without
 /// setting anything up.
-struct TimeTrackerShortcuts: AppShortcutsProvider {
+struct HourfileShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: StartTimerIntent(),

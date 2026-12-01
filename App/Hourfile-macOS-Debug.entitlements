@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<!-- Debug builds on the Mac: the release entitlements (TimeTracker-macOS.entitlements) plus
+<!-- Debug builds on the Mac: the release entitlements (Hourfile-macOS.entitlements) plus
      outgoing connections, which only in-app feedback uses (README.md, "Feedback"). Release
      builds keep the app without the network. -->
 <dict>
