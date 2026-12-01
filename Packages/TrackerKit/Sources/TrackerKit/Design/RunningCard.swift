@@ -70,16 +70,12 @@ public struct RunningCard: View {
     /// since 9:30".
     private var detail: Text {
         let entry = running.entry
-        var text = Text(verbatim: "")
-        for tag in entry.tags {
-            text = text + Text(verbatim: Tags.typed(tag) + " ").foregroundColor(Theme.tag)
-        }
-        if !entry.note.isEmpty {
-            text = text + Text(verbatim: entry.note + " ").foregroundColor(Theme.text2)
-        }
         let since = "since \(Format.time(running.start, zone: entry.timeZone))"
-        let separator = entry.tags.isEmpty && entry.note.isEmpty ? "" : "· "
-        return text + Text(verbatim: separator + since).foregroundColor(Theme.text3)
+        guard !entry.tags.isEmpty || !entry.note.isEmpty else {
+            return Text(verbatim: since).foregroundColor(Theme.text3)
+        }
+        return Text(tags: entry.tags, note: entry.note, noteColor: Theme.text2)
+            + Text(verbatim: " · " + since).foregroundColor(Theme.text3)
     }
 }
 

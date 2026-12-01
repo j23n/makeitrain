@@ -175,15 +175,8 @@ public struct CommandDetails: View {
         HStack(spacing: 8) {
             ProjectName(ledger: model.ledger, projectID: entry.entry.projectID)
                 .fixedSize()
-            ForEach(entry.entry.tags, id: \.self) { tag in
-                Text(Tags.typed(tag))
-                    .foregroundStyle(Theme.tag)
-                    .fixedSize()
-            }
-            if !entry.entry.note.isEmpty {
-                Text(entry.entry.note)
-                    .foregroundStyle(Theme.text4)
-                    .lineLimit(1)
+            if !entry.entry.tags.isEmpty || !entry.entry.note.isEmpty {
+                Text(tags: entry.entry.tags, note: entry.entry.note, noteColor: Theme.text4)
                     .truncationMode(.tail)
             }
             Spacer(minLength: 8)
@@ -356,6 +349,26 @@ struct ReadingText: View {
     line.text = "web"
     return CommandDetails(line: line, continuesField: false, submit: { _ in }, startAgain: { _ in })
         .frame(width: 440)
+        .background(Theme.panel)
+}
+
+#Preview("Earlier Entries, Many Tags") {
+    var ledger = PreviewData.ledger
+    let start = PreviewData.now.adding(seconds: -2 * 86_400)
+    ledger.merge(TimeEntry(
+        id: UUID(),
+        projectID: PreviewData.website,
+        start: start,
+        end: start.adding(seconds: 1_800),
+        timeZone: "Europe/Berlin",
+        tags: (1...9).map { "Core/#\(1_100 + $0 * 37)" },
+        note: "Triage",
+        updated: PreviewData.now
+    ))
+    let line = CommandLineModel(model: PreviewData.model(ledger))
+    line.text = "triage"
+    return CommandDetails(line: line, continuesField: false, submit: { _ in }, startAgain: { _ in })
+        .frame(width: 380)
         .background(Theme.panel)
 }
 
