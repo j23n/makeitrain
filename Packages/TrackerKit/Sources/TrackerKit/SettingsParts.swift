@@ -20,10 +20,10 @@ public var deviceName: String {
 }
 
 extension AppModel {
-    /// Where the data is, such as "iCloud Drive › Time Tracker" or "On this
+    /// Where the data is, such as "iCloud Drive › Hourfile" or "On this
     /// Mac".
     public var storageLocation: String {
-        storage == .iCloud ? "iCloud Drive › Time Tracker" : "On this \(deviceName)"
+        storage == .iCloud ? "iCloud Drive › Hourfile" : "On this \(deviceName)"
     }
 
     /// Whether the data is saved, such as "Saving…" or "Saved at 15:40".

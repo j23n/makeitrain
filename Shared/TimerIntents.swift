@@ -30,7 +30,7 @@ struct StartTimerIntent: LiveActivityIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
         #if WIDGET_EXTENSION
-        return .result(dialog: "Open Time Tracker to start a timer.")
+        return .result(dialog: "Open Hourfile to start a timer.")
         #else
         let said = await TimerActions.start(line)
         return .result(dialog: "\(said)")
@@ -46,7 +46,7 @@ struct StopTimerIntent: LiveActivityIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
         #if WIDGET_EXTENSION
-        return .result(dialog: "Open Time Tracker to stop the timer.")
+        return .result(dialog: "Open Hourfile to stop the timer.")
         #else
         let said = await TimerActions.stop()
         return .result(dialog: "\(said)")
@@ -80,7 +80,7 @@ struct StopActivityTimerIntent: LiveActivityIntent {
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
         #if WIDGET_EXTENSION
-        return .result(dialog: "Open Time Tracker to stop the timer.")
+        return .result(dialog: "Open Hourfile to stop the timer.")
         #else
         let id = entryID.flatMap(UUID.init(uuidString:))
         let said: String

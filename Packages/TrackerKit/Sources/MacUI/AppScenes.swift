@@ -24,7 +24,7 @@ public struct AppScenes: Scene {
         }
         .menuBarExtraStyle(.window)
 
-        Window("Time Tracker", id: WindowID.main) {
+        Window("Hourfile", id: WindowID.main) {
             MainWindow(model: model)
                 .dockIcon()
                 #if FEEDBACK

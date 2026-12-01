@@ -8,15 +8,15 @@ What's in place for submitting the Mac and iOS apps, and what's left to do by ha
 | --- | --- |
 | App icons | `App/Assets.xcassets/AppIcon.appiconset`: the Mac's at 16 to 512 points at 1x and 2x, and iOS's at 1024 pixels |
 | Privacy manifest | `App/PrivacyInfo.xcprivacy`, for both platforms |
-| Sandbox, iCloud and calendars | `App/TimeTracker-macOS.entitlements` and `App/TimeTracker-iOS.entitlements`, picked per platform by `CODE_SIGN_ENTITLEMENTS` |
-| Calendar access | `NSCalendarsFullAccessUsageDescription` in `Config/TimeTracker-Info.plist`, shown when the app first asks to read calendars |
-| Live Activity and controls | The `TimeTrackerWidgets` extension, with the bundle identifier `com.j23n.TimeTracker.Widgets`, embedded in the iOS app; `NSSupportsLiveActivities` is set for iOS |
-| iCloud Drive folder | `NSUbiquitousContainers` in `Config/TimeTracker-Info.plist`, so the data shows as "Time Tracker" in Finder and Files |
+| Sandbox, iCloud and calendars | `App/Hourfile-macOS.entitlements` and `App/Hourfile-iOS.entitlements`, picked per platform by `CODE_SIGN_ENTITLEMENTS` |
+| Calendar access | `NSCalendarsFullAccessUsageDescription` in `Config/Hourfile-Info.plist`, shown when the app first asks to read calendars |
+| Live Activity and controls | The `HourfileWidgets` extension, with the bundle identifier `com.j23n.TimeTracker.Widgets`, embedded in the iOS app; `NSSupportsLiveActivities` is set for iOS |
+| iCloud Drive folder | `NSUbiquitousContainers` in `Config/Hourfile-Info.plist`, so the data shows as "Hourfile" in Finder and Files |
 | Category | Productivity (`LSApplicationCategoryType`, Mac) |
 | Encryption | `ITSAppUsesNonExemptEncryption` is `NO` in both apps, so App Store Connect doesn't ask about export compliance |
 | Launch at login | Off until the user turns it on in Settings, as guideline 2.4.5 requires |
 
-The Mac and iOS apps are one target with the bundle identifier `com.j23n.TimeTracker`, so one App Store record can offer them as a universal purchase.
+The Mac and iOS apps are one target with the bundle identifier `com.j23n.TimeTracker`, so one App Store record can offer them as a universal purchase. The identifiers keep the app's first name, TimeTracker, while everything people see says Hourfile ([Architecture](architecture.md), "Choices"). The name on the App Store comes from the App Store Connect record, not from the project.
 
 ## Privacy
 
@@ -31,9 +31,9 @@ The privacy manifests say the same: no tracking, no tracking domains and no coll
 
 ## Notes for App Review
 
-> Time Tracker is a menu bar app on the Mac. After it opens, click the stopwatch icon in the menu bar and type a project's name, such as "website", then Return, to start a timer; "stop" stops it. "Open Time Tracker" in that menu opens the main window with the week, the month, the year, and the clients and projects; the app shows a Dock icon only while that window or Settings is open.
+> Hourfile is a menu bar app on the Mac. After it opens, click the stopwatch icon in the menu bar and type a project's name, such as "website", then Return, to start a timer; "stop" stops it. "Open Hourfile" in that menu opens the main window with the week, the month, the year, and the clients and projects; the app shows a Dock icon only while that window or Settings is open.
 >
-> No account is needed. Data is saved as JSON files in the user's iCloud Drive, in a "Time Tracker" folder, or on the device when iCloud is off. Reports can be saved as CSV or as a PDF statement through the save dialog on the Mac and the document picker on iOS.
+> No account is needed. Data is saved as JSON files in the user's iCloud Drive, in an "Hourfile" folder, or on the device when iCloud is off. Reports can be saved as CSV or as a PDF statement through the save dialog on the Mac and the document picker on iOS.
 >
 > Launch at login is off until the user turns it on in Settings.
 >
@@ -46,8 +46,8 @@ The privacy manifests say the same: no tracking, no tracking domains and no coll
 ## Left to do
 
 1. Pick a team for both targets under Signing & Capabilities, and check that the app shows iCloud for both platforms and the App Sandbox for macOS.
-2. Register the App ID and the iCloud container `iCloud.com.j23n.TimeTracker` in the developer account, and turn on iCloud Documents for the App ID. If the container name changes, change it in the entitlements files, `Config/TimeTracker-Info.plist` and `AppEnvironment.live()`.
+2. Register the App ID and the iCloud container `iCloud.com.j23n.TimeTracker` in the developer account, and turn on iCloud Documents for the App ID. If the container name changes, change it in the entitlements files, `Config/Hourfile-Info.plist` and `AppEnvironment.live()`.
 3. Register the extension's App ID, `com.j23n.TimeTracker.Widgets`, too. Then create the app in App Store Connect with the Mac and iOS platforms, and fill in the description, keywords, support URL and privacy policy URL. A short privacy policy can say what the Privacy section above says.
 4. Take screenshots: the menu bar popover with a line typed, the week with its corrections, the month with its statement and a project's page on the Mac; the week, its corrections, the month and the command line on iPhone; the week and the month on iPad; and the Live Activity on the Lock Screen.
 5. Test iCloud on two devices before the first release. [Sync](sync.md) has a checklist.
-6. Archive the `TimeTracker` scheme for Any Mac, and again for Any iOS Device, and upload each archive from the Organizer.
+6. Archive the `Hourfile` scheme for Any Mac, and again for Any iOS Device, and upload each archive from the Organizer.

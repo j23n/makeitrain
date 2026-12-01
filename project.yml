@@ -7,7 +7,7 @@
 # no source files and changes only when the project's shape or a setting does. The two
 # Info.plists sit in Config/, outside every target folder, so no folder copies them in as a
 # resource.
-name: TimeTracker
+name: Hourfile
 
 options:
   minimumXcodeGenVersion: "2.46.0"
@@ -108,11 +108,11 @@ settings:
 
 targets:
   # The Mac app and the iPhone and iPad app, from one target.
-  TimeTracker:
+  Hourfile:
     type: application
     platform: auto
     supportedDestinations: [iOS, macOS]
-    productName: Time Tracker
+    productName: Hourfile
     sources:
       - App
       - Shared
@@ -126,7 +126,7 @@ targets:
         basedOnDependencyAnalysis: false
     dependencies:
       # The widget extension (the Live Activity and the controls) is iOS only.
-      - target: TimeTrackerWidgets
+      - target: HourfileWidgets
         embed: true
         codeSign: false
         destinationFilters: [iOS]
@@ -138,8 +138,8 @@ targets:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        CODE_SIGN_ENTITLEMENTS: App/TimeTracker-iOS.entitlements
-        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/TimeTracker-macOS.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/Hourfile-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/Hourfile-macOS.entitlements
         CODE_SIGN_STYLE: Automatic
         "COMBINE_HIDPI_IMAGES[sdk=macosx*]": "YES"
         ENABLE_USER_SCRIPT_SANDBOXING: "NO"
@@ -147,8 +147,8 @@ targets:
         "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": "YES"
         ENABLE_PREVIEWS: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
-        INFOPLIST_FILE: Config/TimeTracker-Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: "Time Tracker"
+        INFOPLIST_FILE: Config/Hourfile-Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "Hourfile"
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: "NO"
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.productivity"
         "INFOPLIST_KEY_LSUIElement[sdk=macosx*]": "YES"
@@ -172,9 +172,11 @@ targets:
           - "@executable_path/../Frameworks"
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         MARKETING_VERSION: "1.0.1"
+        # The app's first name stays in its identifiers: App Store Connect knows the app by its
+        # bundle identifier (docs/architecture.md, "Choices").
         PRODUCT_BUNDLE_IDENTIFIER: com.j23n.TimeTracker
-        PRODUCT_MODULE_NAME: TimeTracker
-        PRODUCT_NAME: "Time Tracker"
+        PRODUCT_MODULE_NAME: Hourfile
+        PRODUCT_NAME: "Hourfile"
         SDKROOT: auto
         SUPPORTED_PLATFORMS: "iphoneos iphonesimulator macosx"
         SUPPORTS_MACCATALYST: "NO"
@@ -185,12 +187,12 @@ targets:
         # The Mac's Debug builds may reach the network, for in-app feedback (README.md,
         # "Feedback"); release builds don't.
         Debug:
-          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/TimeTracker-macOS-Debug.entitlements
+          "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/Hourfile-macOS-Debug.entitlements
         Release:
           VALIDATE_PRODUCT: "YES"
 
   # The Live Activity and the controls, for iOS.
-  TimeTrackerWidgets:
+  HourfileWidgets:
     type: app-extension
     platform: iOS
     sources:
@@ -214,7 +216,7 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: "NO"
         GENERATE_INFOPLIST_FILE: "YES"
         INFOPLIST_FILE: Config/Widgets-Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: "Time Tracker"
+        INFOPLIST_KEY_CFBundleDisplayName: "Hourfile"
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
         LD_RUNPATH_SEARCH_PATHS:
@@ -237,12 +239,12 @@ targets:
           VALIDATE_PRODUCT: "YES"
 
 schemes:
-  TimeTracker:
+  Hourfile:
     build:
       parallelizeBuild: true
       buildImplicitDependencies: true
       targets:
-        TimeTracker: all
+        Hourfile: all
     run:
       config: Debug
     test:

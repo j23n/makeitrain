@@ -50,7 +50,7 @@ jobs:
             PR TITLE: ${{ github.event.pull_request.title }}
             HEAD: ${{ github.event.pull_request.head.sha }}
 
-            Review this pull request for the Time Tracker repo. Read README.md and docs/architecture.md first, then the diff
+            Review this pull request for the Hourfile repo. Read README.md and docs/architecture.md first, then the diff
             (gh pr diff ${{ github.event.pull_request.number }}) and the docs it touches or relies on (docs/behavior.md,
             docs/data-format.md, docs/sync.md).
             Check: correctness bugs, with the inputs that trigger them; a change to the files' format or to behaviour updates

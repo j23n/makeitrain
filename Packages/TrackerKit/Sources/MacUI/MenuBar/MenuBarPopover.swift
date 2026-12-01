@@ -34,7 +34,7 @@ struct MenuBarPopover: View {
         HStack(spacing: 2) {
             TodayTotal(model: model)
             Spacer(minLength: 8)
-            iconButton("macwindow", "Open Time Tracker (⌘O)", label: "Open Time Tracker") {
+            iconButton("macwindow", "Open Hourfile (⌘O)", label: "Open Hourfile") {
                 openWindow(id: WindowID.main)
                 NSApp.activate()
                 close()

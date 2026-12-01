@@ -52,4 +52,4 @@ Worth doing before trusting the app with real data, and after any change to the 
 2. Log the first entry of a new month on both devices while one is offline. A numbered copy may appear briefly, then fold into the main file.
 3. On the Mac, turn on "Optimize Mac Storage" and let iCloud remove local copies of old months. Reports for those months should download them again.
 4. Sign out of iCloud on one device and check that nothing is lost and the notice appears.
-5. Check that the "Time Tracker" folder shows up in Finder and in the Files app.
+5. Check that the "Hourfile" folder shows up in Finder and in the Files app.

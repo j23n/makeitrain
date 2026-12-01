@@ -229,11 +229,11 @@ public enum PreviewData {
         lastError: String? = nil,
         calendarLinks: [CalendarLink] = PreviewData.calendarLinks
     ) -> AppModel {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("TimeTrackerPreview-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("HourfilePreview-\(UUID().uuidString)")
         let model = AppModel(environment: AppEnvironment(
             localFolder: folder.appendingPathComponent("Data"),
             backupsFolder: folder.appendingPathComponent("Backups"),
-            defaults: UserDefaults(suiteName: "TimeTrackerPreview") ?? .standard,
+            defaults: UserDefaults(suiteName: "HourfilePreview") ?? .standard,
             now: { now },
             timeZone: { "Europe/Berlin" },
             calendars: PreviewCalendars()

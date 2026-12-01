@@ -9,7 +9,7 @@ import MobileUI
 /// Mac, the tabs on iPhone and the sidebar on iPad, all built in the
 /// packages.
 @main
-struct TimeTrackerApp: App {
+struct HourfileApp: App {
     #if os(macOS)
     /// Starts the model at launch and saves before quitting.
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate

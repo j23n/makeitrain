@@ -3,14 +3,14 @@
 All data lives in plain JSON files that any text editor can open. Only the app is meant to write them, but it copes with files that were edited, broken or deleted by hand.
 
 ```
-Time Tracker/             ← iCloud Drive, or the app's local folder
+Hourfile/                 ← iCloud Drive, or the app's local folder
 ├── projects.json         clients and projects
 └── entries/
     ├── 2026-08.json
     └── 2026-09.json      one file per month
 ```
 
-In iCloud, the folder is the `Documents` folder of the app's container, which Finder shows under iCloud Drive as "Time Tracker". Locally, it's `Data` in the app's Application Support folder.
+In iCloud, the folder is the `Documents` folder of the app's container, which Finder shows under iCloud Drive as "Hourfile". Locally, it's `Data` in the app's Application Support folder.
 
 ## Month files
 
