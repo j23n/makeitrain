@@ -108,6 +108,24 @@ public struct ProjectName: View {
     }
 }
 
+extension Text {
+    /// An entry's tags, each as it's typed and in the tags' color, then its
+    /// note, as one text, such as "#12 api#7 Fix login". A row too narrow
+    /// for it cuts it short at its end, however many tags there are,
+    /// instead of growing past its width.
+    public init(tags: [String], note: String, noteColor: Color) {
+        var words = tags.map { Text(verbatim: Tags.typed($0)).foregroundColor(Theme.tag) }
+        if !note.isEmpty {
+            words.append(Text(verbatim: note).foregroundColor(noteColor))
+        }
+        var text = Text(verbatim: "")
+        for (index, word) in words.enumerated() {
+            text = index == 0 ? word : text + Text(verbatim: " ") + word
+        }
+        self = text
+    }
+}
+
 /// The numbered marker of a correction, on the week and in the list.
 public struct CorrectionMarker: View {
     let number: Int

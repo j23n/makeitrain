@@ -582,15 +582,8 @@ struct DraftLabel: View {
         HStack(spacing: 8) {
             ProjectName(ledger: ledger, projectID: draft.projectID)
                 .fixedSize()
-            ForEach(draft.tags, id: \.self) { tag in
-                Text(tag)
-                    .font(.system(size: 12))
-                    .foregroundStyle(Theme.tag)
-                    .fixedSize()
-            }
-            if !draft.note.isEmpty {
-                Text(draft.note)
-                    .foregroundStyle(Theme.text4)
+            if !draft.tags.isEmpty || !draft.note.isEmpty {
+                Text(tags: draft.tags, note: draft.note, noteColor: Theme.text4)
                     .truncationMode(.tail)
             }
         }
